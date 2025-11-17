@@ -1,0 +1,28 @@
+{
+  "@@locale": "es",
+  "adaptiveIconBackground": "Fondo de ícono adaptativo",
+  "adaptiveIconForeground": "Primer plano de ícono adaptativo",
+  "adaptiveIconForegroundMonochrome": "Primer plano monocromático de ícono adaptativo",
+  "android": "Android",
+  "done": "Listo",
+  "generateFiles": "Generar archivos",
+  "googlePlayStoreIcon": "Ícono de Google Play Store",
+  "info": "Información",
+  "launcherIcons": "Íconos",
+  "legacyIcon": "Ícono heredado (API <= 25)",
+  "monochrome": "Monocromático",
+  "noOutputMsg": "Se necesita establecer el archivo del ícono heredado o los archivos de primer plano y fondo del ícono adaptativo para generar una salida.",
+  "ok": "Aceptar",
+  "selectX": "Seleccione: {text}",
+  "@selectX": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "showSafeZone": "Mostrar zona segura",
+  "size": "Tamaño",
+  "splashScreen": "Splash",
+  "successfullyOutputMsg": "Se han generados los archivos."
+}

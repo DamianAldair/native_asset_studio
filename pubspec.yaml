@@ -1,0 +1,33 @@
+name: native_asset_studio
+description: "Native Assets Studio"
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  adaptive_theme: ^3.7.2
+  file_picker: ^10.3.6
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  image: ^4.5.4
+  intl: ^0.20.2
+  multi_value_listenable_builder: ^0.0.2
+  path: ^1.9.1
+  system_theme: ^3.1.2
+  window_manager: ^0.5.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  generate: true
+  uses-material-design: true
+
+  assets:
+    - assets/icon_safe_zone.png

@@ -1,0 +1,68 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Spanish Castilian (`es`).
+class AppLocalizationsEs extends AppLocalizations {
+  AppLocalizationsEs([String locale = 'es']) : super(locale);
+
+  @override
+  String get adaptiveIconBackground => 'Fondo de ícono adaptativo';
+
+  @override
+  String get adaptiveIconForeground => 'Primer plano de ícono adaptativo';
+
+  @override
+  String get adaptiveIconForegroundMonochrome =>
+      'Primer plano monocromático de ícono adaptativo';
+
+  @override
+  String get android => 'Android';
+
+  @override
+  String get done => 'Listo';
+
+  @override
+  String get generateFiles => 'Generar archivos';
+
+  @override
+  String get googlePlayStoreIcon => 'Ícono de Google Play Store';
+
+  @override
+  String get info => 'Información';
+
+  @override
+  String get launcherIcons => 'Íconos';
+
+  @override
+  String get legacyIcon => 'Ícono heredado (API <= 25)';
+
+  @override
+  String get monochrome => 'Monocromático';
+
+  @override
+  String get noOutputMsg =>
+      'Se necesita establecer el archivo del ícono heredado o los archivos de primer plano y fondo del ícono adaptativo para generar una salida.';
+
+  @override
+  String get ok => 'Aceptar';
+
+  @override
+  String selectX(String text) {
+    return 'Seleccione: $text';
+  }
+
+  @override
+  String get showSafeZone => 'Mostrar zona segura';
+
+  @override
+  String get size => 'Tamaño';
+
+  @override
+  String get splashScreen => 'Splash';
+
+  @override
+  String get successfullyOutputMsg => 'Se han generados los archivos.';
+}

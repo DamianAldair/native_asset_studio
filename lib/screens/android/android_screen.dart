@@ -1,0 +1,45 @@
+import 'package:flutter/material.dart';
+
+import '../../models/general_enums.dart';
+import 'icons_screen.dart';
+import 'splash_screen.dart';
+
+class AndroidScreen extends StatelessWidget {
+  final ValueNotifier<TargetAssetType> assetTypeNotifier;
+  final TextEditingController legacyIcon;
+  final TextEditingController aIconBg;
+  final TextEditingController aIconFg;
+  final TextEditingController aIconFgMono;
+
+  const AndroidScreen(
+    this.assetTypeNotifier, {
+    super.key,
+    required this.legacyIcon,
+    required this.aIconBg,
+    required this.aIconFg,
+    required this.aIconFgMono,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: ValueListenableBuilder(
+        valueListenable: assetTypeNotifier,
+        builder: (_, TargetAssetType type, _) {
+          return IndexedStack(
+            index: type.index,
+            children: [
+              IconsScreen(
+                legacyIcon: legacyIcon,
+                aIconBg: aIconBg,
+                aIconFg: aIconFg,
+                aIconFgMono: aIconFgMono,
+              ),
+              const SplashScreen(),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}

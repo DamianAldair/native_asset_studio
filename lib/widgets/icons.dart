@@ -1,0 +1,161 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+
+import '../themes.dart';
+
+enum IconType {
+  googlePlayStore,
+  legacy,
+  circle,
+  squircle,
+  roundedSquare,
+  square,
+  full,
+}
+
+class IconPreview extends StatelessWidget {
+  final IconType _type;
+  final bool showSafeZone;
+  final bool monochrome;
+  final String bg;
+  final String fg;
+  final String fgm;
+
+  const IconPreview.googlePlayStore({
+    super.key,
+    required this.fg,
+    required this.bg,
+  }) : _type = IconType.googlePlayStore,
+       showSafeZone = false,
+       monochrome = false,
+       fgm = '';
+
+  const IconPreview.legacy({
+    super.key,
+    required this.fg,
+  }) : _type = IconType.legacy,
+       showSafeZone = false,
+       monochrome = false,
+       bg = '',
+       fgm = '';
+
+  const IconPreview.circle({
+    super.key,
+    required this.showSafeZone,
+    required this.monochrome,
+    required this.bg,
+    required this.fg,
+    required this.fgm,
+  }) : _type = IconType.circle;
+
+  const IconPreview.squircle({
+    super.key,
+    required this.showSafeZone,
+    required this.monochrome,
+    required this.bg,
+    required this.fg,
+    required this.fgm,
+  }) : _type = IconType.squircle;
+
+  const IconPreview.roundedSquare({
+    super.key,
+    required this.showSafeZone,
+    required this.monochrome,
+    required this.bg,
+    required this.fg,
+    required this.fgm,
+  }) : _type = IconType.roundedSquare;
+
+  const IconPreview.square({
+    super.key,
+    required this.showSafeZone,
+    required this.monochrome,
+    required this.bg,
+    required this.fg,
+    required this.fgm,
+  }) : _type = IconType.square;
+
+  const IconPreview.full({
+    super.key,
+    required this.showSafeZone,
+    required this.monochrome,
+    required this.bg,
+    required this.fg,
+    required this.fgm,
+  }) : _type = IconType.full;
+
+  @override
+  Widget build(BuildContext context) {
+    const size = 300.0;
+    final children = <Widget>[];
+
+    final fBg = File(bg);
+    final fFg = File(fg);
+    final fFgm = File(fgm);
+
+    if (fBg.existsSync()) {
+      children.add(Image.file(fBg));
+    }
+    if (!monochrome) {
+      if (fFg.existsSync()) {
+        children.add(Image.file(fFg));
+      }
+    } else {
+      if (fFgm.existsSync()) {
+        children.add(Image.file(fFgm));
+      }
+    }
+    if (showSafeZone) {
+      children.add(Image.asset('assets/icon_safe_zone.png'));
+    }
+
+    final scale =
+        [
+          IconType.circle,
+          IconType.squircle,
+          IconType.roundedSquare,
+          IconType.square,
+        ].contains(_type)
+        ? 4.51 / 3
+        : 1.0;
+
+    Widget icon = Transform.scale(
+      scale: scale,
+      child: Stack(children: children),
+    );
+
+    if (_type == IconType.circle) {
+      icon = ClipOval(child: icon);
+    } else if (_type == IconType.squircle) {
+      icon = ClipPath(
+        clipper: ShapeBorderClipper(
+          shape: ContinuousRectangleBorder(
+            borderRadius: BorderRadius.circular(size * 0.7),
+          ),
+        ),
+        child: icon,
+      );
+    } else if (_type == IconType.roundedSquare) {
+      icon = ClipRRect(
+        borderRadius: .circular(size / 6),
+        child: icon,
+      );
+    } else if (_type == IconType.square) {
+      icon = ClipRRect(child: icon);
+    }
+
+    return Padding(
+      padding: const .all(AppTheme.defaultSpace),
+      child: Column(
+        children: [
+          SizedBox.square(
+            dimension: size,
+            child: icon,
+          ),
+          Text(_type.name),
+        ],
+      ),
+    );
+  }
+}
