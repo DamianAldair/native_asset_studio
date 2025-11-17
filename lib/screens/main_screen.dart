@@ -143,13 +143,7 @@ class _MainScreenState extends State<MainScreen> {
         OutlinedButton.icon(
           icon: const Icon(Icons.save_rounded),
           label: Text(loc.generateFiles),
-          onPressed: () => _pickOutputFolder(
-            context,
-            legacyIcon: legacyIcon,
-            aIconBg: aIconBg,
-            aIconFg: aIconFg,
-            aIconFgMono: aIconFgMono,
-          ),
+          onPressed: _saveFiles,
         ),
         // IconButton(
         //   icon: const Icon(Icons.delete_outline_rounded),
@@ -159,36 +153,27 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 
-  bool _canClicOutputAction({
-    required String legacyIconPath,
-    required String aIconBgPath,
-    required String aIconFgPath,
-  }) {
-    final hasLegacy = legacyIconPath.trim().isNotEmpty;
-    final hasAIconBg = aIconBgPath.trim().isNotEmpty;
-    final hasAIconFg = aIconFgPath.trim().isNotEmpty;
-    return hasLegacy || (hasAIconBg && hasAIconFg);
+  Future<void> _saveFiles() {
+    if (platformNotifier.value == TargetPlatformType.android) {
+      return switch (assetTypeNotifier.value) {
+        TargetAssetType.icons => _saveAndroidIcons,
+        TargetAssetType.splash => _saveAndroidSplash,
+      }.call();
+    }
+    return Future.value();
   }
 
-  Future<void> _pickOutputFolder(
-    BuildContext context, {
-    required TextEditingController legacyIcon,
-    required TextEditingController aIconBg,
-    required TextEditingController aIconFg,
-    required TextEditingController aIconFgMono,
-  }) async {
+  Future<void> _saveAndroidIcons() async {
     final legacyIconPath = legacyIcon.text.trim();
     final aIconBgPath = aIconBg.text.trim();
     final aIconFgPath = aIconFg.text.trim();
     final aIconFgmPath = aIconFgMono.text.trim();
 
-    final canClicOutputAction = _canClicOutputAction(
-      legacyIconPath: legacyIconPath,
-      aIconBgPath: aIconBgPath,
-      aIconFgPath: aIconFgPath,
-    );
+    final canSaveIcons =
+        legacyIconPath.trim().isNotEmpty ||
+        (aIconBgPath.trim().isNotEmpty && aIconFgPath.trim().isNotEmpty);
 
-    if (!canClicOutputAction) {
+    if (!canSaveIcons) {
       showDialog(
         context: context,
         builder: (_) => InfoDialog(context.appLocalizations.noOutputMsg),
@@ -237,11 +222,13 @@ class _MainScreenState extends State<MainScreen> {
     );
 
     await Future.wait(futures);
-    if (!context.mounted) return;
+    if (!mounted) return;
     showDialog(
       context: context,
       builder: (_) =>
           SuccessDialog(context.appLocalizations.successfullyOutputMsg),
     );
   }
+
+  Future<void> _saveAndroidSplash() async {}
 }
