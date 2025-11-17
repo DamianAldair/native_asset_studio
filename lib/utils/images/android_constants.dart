@@ -27,6 +27,16 @@ class AndroidIconTemplate {
   });
 }
 
+class AndroidDrawableTemplate {
+  final String directoryName;
+  final double pixelDensity;
+
+  AndroidDrawableTemplate({
+    required this.directoryName,
+    required this.pixelDensity,
+  });
+}
+
 /// (sizeID, adaptiveForegroundIconSize, legacyIconSize, density)
 final _sizes = <(String, int, int, num)>[
   ('mdpi', 108, 48, 1),
@@ -45,3 +55,27 @@ final androidIcons = _sizes
       (s) => AndroidIconTemplate(directoryName: 'mipmap-${s.$1}', size: s.$3),
     )
     .toList();
+
+final imagesTemplates = _generateImageTemplates();
+final imageDarkTemplates = _generateImageTemplates(dark: true);
+final imagesAndroid12Templates = _generateImageTemplates(android12: true);
+final imagesAndroid12DarkTemplates = _generateImageTemplates(
+  android12: true,
+  dark: true,
+);
+
+List<AndroidDrawableTemplate> _generateImageTemplates({
+  bool dark = false,
+  bool android12 = false,
+}) {
+  final prefix = "drawable${dark ? '-night' : ''}";
+  final suffix = android12 ? '-v31' : '';
+  return _sizes
+      .map(
+        (s) => AndroidDrawableTemplate(
+          directoryName: '$prefix-${s.$1}$suffix',
+          pixelDensity: s.$4.toDouble(),
+        ),
+      )
+      .toList();
+}
