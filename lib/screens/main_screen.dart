@@ -1,11 +1,9 @@
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../models/general_enums.dart';
 import '../themes.dart';
 import '../utils/extensions/build_context.dart';
-import '../utils/images/android_icons.dart' as android_icons;
-import '../widgets/dialogs.dart';
+import '../utils/images/generator.dart' as generator;
 import 'android/android_screen.dart';
 
 class MainScreen extends StatefulWidget {
@@ -18,10 +16,21 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   late final ValueNotifier<TargetPlatformType> platformNotifier;
   late final ValueNotifier<TargetAssetType> assetTypeNotifier;
+
   late final TextEditingController legacyIcon;
   late final TextEditingController aIconBg;
   late final TextEditingController aIconFg;
   late final TextEditingController aIconFgMono;
+
+  late final TextEditingController splashImg;
+  late final TextEditingController splashImgDark;
+  late final TextEditingController splashBgImg;
+  late final TextEditingController splashBgImgDark;
+  late final TextEditingController splashColor;
+  late final TextEditingController splashColorDark;
+  late final TextEditingController splashBrand;
+  late final TextEditingController splashBrandDark;
+  late final ValueNotifier<bool> splashFullscreen;
 
   @override
   void initState() {
@@ -32,20 +41,43 @@ class _MainScreenState extends State<MainScreen> {
     assetTypeNotifier = ValueNotifier<TargetAssetType>(
       TargetAssetType.icons,
     );
+
     legacyIcon = TextEditingController();
     aIconBg = TextEditingController();
     aIconFg = TextEditingController();
     aIconFgMono = TextEditingController();
+
+    splashImg = TextEditingController();
+    splashImgDark = TextEditingController();
+    splashBgImg = TextEditingController();
+    splashBgImgDark = TextEditingController();
+    splashColor = TextEditingController();
+    splashColorDark = TextEditingController();
+    splashBrand = TextEditingController();
+    splashBrandDark = TextEditingController();
+    splashFullscreen = ValueNotifier<bool>(false);
   }
 
   @override
   void dispose() {
     platformNotifier.dispose();
     assetTypeNotifier.dispose();
+
     legacyIcon.dispose();
     aIconBg.dispose();
     aIconFg.dispose();
     aIconFgMono.dispose();
+
+    splashImg.dispose();
+    splashImgDark.dispose();
+    splashBgImg.dispose();
+    splashBgImgDark.dispose();
+    splashColor.dispose();
+    splashColorDark.dispose();
+    splashBrand.dispose();
+    splashBrandDark.dispose();
+    splashFullscreen.dispose();
+
     super.dispose();
   }
 
@@ -53,15 +85,7 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: _titleBar(
-          context,
-          platformNotifier: platformNotifier,
-          assetTypeNotifier: assetTypeNotifier,
-          legacyIcon: legacyIcon,
-          aIconBg: aIconBg,
-          aIconFg: aIconFg,
-          aIconFgMono: aIconFgMono,
-        ),
+        title: _titleBar(),
       ),
       body: ValueListenableBuilder(
         valueListenable: platformNotifier,
@@ -83,15 +107,7 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 
-  Widget _titleBar(
-    BuildContext context, {
-    required ValueNotifier<TargetPlatformType> platformNotifier,
-    required ValueNotifier<TargetAssetType> assetTypeNotifier,
-    required TextEditingController legacyIcon,
-    required TextEditingController aIconBg,
-    required TextEditingController aIconFg,
-    required TextEditingController aIconFgMono,
-  }) {
+  Widget _titleBar() {
     final loc = context.appLocalizations;
     return Row(
       spacing: AppTheme.defaultSpace,
@@ -156,79 +172,16 @@ class _MainScreenState extends State<MainScreen> {
   Future<void> _saveFiles() {
     if (platformNotifier.value == TargetPlatformType.android) {
       return switch (assetTypeNotifier.value) {
-        TargetAssetType.icons => _saveAndroidIcons,
-        TargetAssetType.splash => _saveAndroidSplash,
-      }.call();
+        TargetAssetType.icons => generator.saveAndroidIcons(
+          context,
+          legacyIconPath: legacyIcon.text.trim(),
+          aIconBgPath: aIconBg.text.trim(),
+          aIconFgPath: aIconFg.text.trim(),
+          aIconFgmPath: aIconFgMono.text.trim(),
+        ),
+        TargetAssetType.splash => generator.saveAndroidSplash(),
+      };
     }
     return Future.value();
   }
-
-  Future<void> _saveAndroidIcons() async {
-    final legacyIconPath = legacyIcon.text.trim();
-    final aIconBgPath = aIconBg.text.trim();
-    final aIconFgPath = aIconFg.text.trim();
-    final aIconFgmPath = aIconFgMono.text.trim();
-
-    final canSaveIcons =
-        legacyIconPath.trim().isNotEmpty ||
-        (aIconBgPath.trim().isNotEmpty && aIconFgPath.trim().isNotEmpty);
-
-    if (!canSaveIcons) {
-      showDialog(
-        context: context,
-        builder: (_) => InfoDialog(context.appLocalizations.noOutputMsg),
-      );
-      return;
-    }
-
-    final selectedDirectory = await FilePicker.platform.getDirectoryPath();
-    if (selectedDirectory == null) return;
-
-    final futures = <Future>[];
-
-    if (legacyIconPath.isNotEmpty) {
-      futures.add(
-        android_icons.createDefaultIcons(selectedDirectory, legacyIconPath),
-      );
-    }
-    if (aIconBgPath.isNotEmpty) {
-      futures.add(
-        android_icons.createAdaptiveBackgrounds(
-          selectedDirectory,
-          adaptiveIconBackgroundImagePath: aIconBgPath,
-        ),
-      );
-      if (aIconFgPath.isNotEmpty) {
-        futures.add(
-          android_icons.createAdaptiveIcons(selectedDirectory, aIconFgPath),
-        );
-      }
-      if (aIconFgmPath.isNotEmpty) {
-        futures.add(
-          android_icons.createAdaptiveMonochromeIcons(
-            selectedDirectory,
-            aIconFgmPath,
-          ),
-        );
-      }
-    }
-    futures.add(
-      android_icons.createMipmapXmlFile(
-        initialPath: selectedDirectory,
-        hasBackgroundFile: aIconBgPath.isNotEmpty,
-        hasAndroidAdaptive: aIconFgPath.isNotEmpty,
-        hasAndroidAdaptiveMonochrome: aIconFgmPath.isNotEmpty,
-      ),
-    );
-
-    await Future.wait(futures);
-    if (!mounted) return;
-    showDialog(
-      context: context,
-      builder: (_) =>
-          SuccessDialog(context.appLocalizations.successfullyOutputMsg),
-    );
-  }
-
-  Future<void> _saveAndroidSplash() async {}
 }
