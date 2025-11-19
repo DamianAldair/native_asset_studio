@@ -107,7 +107,83 @@ class IconPreview extends StatelessWidget {
       }
     }
     if (showSafeZone) {
-      children.add(Image.asset('assets/icon_safe_zone.png'));
+      const reservedSpace = 108;
+      const maskLimit = 72;
+      const iconSafeZone = 66;
+      const idealIconSpaceMax = 52;
+      const idealIconSpaceMin = 36;
+      final decoration = BoxDecoration(
+        border: Border.all(
+          color: Colors.black.withAlpha(100),
+          width: 3,
+        ),
+      );
+      final circularBorderRadius = BorderRadius.circular(size);
+      final roundedBorderRadius = BorderRadius.circular(size * 0.15);
+      children.add(
+        Stack(
+          alignment: .center,
+          children: [
+            Transform.scale(
+              scale: maskLimit / reservedSpace,
+              child: Container(decoration: decoration),
+            ),
+            Transform.scale(
+              scale: iconSafeZone / reservedSpace,
+              child: Container(
+                decoration: decoration.copyWith(
+                  borderRadius: circularBorderRadius,
+                ),
+              ),
+            ),
+            Transform.scale(
+              scale: idealIconSpaceMax / reservedSpace,
+              child: Container(
+                decoration: decoration.copyWith(
+                  borderRadius: circularBorderRadius,
+                ),
+              ),
+            ),
+            Transform.scale(
+              scale: idealIconSpaceMin / reservedSpace,
+              child: Container(
+                decoration: decoration.copyWith(
+                  borderRadius: circularBorderRadius,
+                ),
+              ),
+            ),
+            Transform.scale(
+              scale: idealIconSpaceMax / reservedSpace,
+              child: Container(
+                height: size,
+                width: size * idealIconSpaceMin / idealIconSpaceMax,
+                decoration: decoration.copyWith(
+                  borderRadius: roundedBorderRadius,
+                ),
+              ),
+            ),
+            Transform.scale(
+              scale: idealIconSpaceMax / reservedSpace,
+              child: Container(
+                height: size * idealIconSpaceMin / idealIconSpaceMax,
+                width: size,
+                decoration: decoration.copyWith(
+                  borderRadius: roundedBorderRadius,
+                ),
+              ),
+            ),
+            Transform.scale(
+              scale:
+                  (idealIconSpaceMin + idealIconSpaceMax) / 2 / reservedSpace,
+              child: Container(
+                decoration: decoration.copyWith(
+                  borderRadius: roundedBorderRadius,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
     }
 
     final scale =
@@ -117,7 +193,7 @@ class IconPreview extends StatelessWidget {
           IconType.roundedSquare,
           IconType.square,
         ].contains(_type)
-        ? 4.51 / 3
+        ? 4.55 / 3
         : 1.0;
 
     Widget icon = Transform.scale(

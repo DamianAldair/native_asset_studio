@@ -31,5 +31,5 @@ flutter:
   generate: true
   uses-material-design: true
 
-  assets:
-    - assets/icon_safe_zone.png
+  # assets:
+  # - assets/icon_safe_zone.png
