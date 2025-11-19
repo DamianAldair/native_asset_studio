@@ -101,7 +101,7 @@ Future<void> saveAndroidSplash(
   required String? brandingDarkImagePath,
   required String? android12BrandingImagePath,
   required String? android12DarkBrandingImagePath,
-  required String? brandingBottomPadding,
+  required int? brandingBottomPadding,
   required String brandingGravity,
 }) async {
   final canSaveImages = imagePath.trim().isNotEmpty;
@@ -125,6 +125,8 @@ Future<void> saveAndroidSplash(
         imagePath: imagePath,
         initialPath: selectedDirectory,
         fileName: constants.splashFileName,
+        height: constants.imageWithoutBgSize,
+        width: constants.imageWithoutBgSize,
       ),
     );
   }
@@ -134,6 +136,8 @@ Future<void> saveAndroidSplash(
         imagePath: darkImagePath!,
         initialPath: selectedDirectory,
         fileName: constants.splashFileName,
+        height: constants.imageWithoutBgSize,
+        width: constants.imageWithoutBgSize,
         dark: true,
       ),
     );
@@ -144,6 +148,8 @@ Future<void> saveAndroidSplash(
         imagePath: android12ImagePath!,
         initialPath: selectedDirectory,
         fileName: constants.splash12FileName,
+        height: constants.imageWithoutBgSize,
+        width: constants.imageWithoutBgSize,
       ),
     );
   }
@@ -154,6 +160,8 @@ Future<void> saveAndroidSplash(
         dark: true,
         initialPath: selectedDirectory,
         fileName: constants.splash12FileName,
+        height: constants.imageWithoutBgSize,
+        width: constants.imageWithoutBgSize,
       ),
     );
   }
@@ -163,6 +171,8 @@ Future<void> saveAndroidSplash(
         imagePath: brandingImagePath!,
         initialPath: selectedDirectory,
         fileName: constants.brandingFileName,
+        height: constants.brandingHeight,
+        width: constants.brandingWidth,
       ),
     );
   }
@@ -173,6 +183,8 @@ Future<void> saveAndroidSplash(
         dark: true,
         initialPath: selectedDirectory,
         fileName: constants.brandingFileName,
+        height: constants.brandingHeight,
+        width: constants.brandingWidth,
       ),
     );
   }
@@ -183,6 +195,8 @@ Future<void> saveAndroidSplash(
         android12: true,
         initialPath: selectedDirectory,
         fileName: constants.branding12FileName,
+        height: constants.brandingHeight,
+        width: constants.brandingWidth,
       ),
     );
   }
@@ -194,6 +208,8 @@ Future<void> saveAndroidSplash(
         android12: true,
         initialPath: selectedDirectory,
         fileName: constants.branding12FileName,
+        height: constants.brandingHeight,
+        width: constants.brandingWidth,
       ),
     );
   }
@@ -230,7 +246,7 @@ Future<void> saveAndroidSplash(
       initialPath: selectedDirectory,
       launchBackgroundFilePath: constants.androidLaunchBackgroundFile,
       showImage: true,
-      showBranding: brandingImagePath != null,
+      showBranding: brandingImagePath.isNotEmptyAndNotNull,
       brandingGravity: brandingGravity,
       brandingBottomPadding: brandingBottomPadding,
     ),
@@ -242,7 +258,7 @@ Future<void> saveAndroidSplash(
         initialPath: selectedDirectory,
         launchBackgroundFilePath: constants.androidLaunchDarkBackgroundFile,
         showImage: true,
-        showBranding: brandingImagePath != null,
+        showBranding: brandingImagePath.isNotEmptyAndNotNull,
         brandingGravity: brandingGravity,
         brandingBottomPadding: brandingBottomPadding,
       ),
@@ -254,7 +270,7 @@ Future<void> saveAndroidSplash(
       initialPath: selectedDirectory,
       launchBackgroundFilePath: constants.androidV21LaunchBackgroundFile,
       showImage: true,
-      showBranding: brandingImagePath != null,
+      showBranding: brandingImagePath.isNotEmptyAndNotNull,
       brandingGravity: brandingGravity,
       brandingBottomPadding: brandingBottomPadding,
     ),
@@ -266,7 +282,7 @@ Future<void> saveAndroidSplash(
         initialPath: selectedDirectory,
         launchBackgroundFilePath: constants.androidV21LaunchDarkBackgroundFile,
         showImage: true,
-        showBranding: brandingImagePath != null,
+        showBranding: brandingImagePath.isNotEmptyAndNotNull,
         brandingGravity: brandingGravity,
         brandingBottomPadding: brandingBottomPadding,
       ),

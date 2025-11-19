@@ -17,6 +17,10 @@ const String androidAdaptiveBackgroundFileName = 'ic_launcher_background.png';
 const String androidAdaptiveMonochromeFileName = 'ic_launcher_monochrome.png';
 const String androidAdaptiveXmlFolder = '${androidResFolder}mipmap-anydpi-v26/';
 
+const int imageWithoutBgSize = 288;
+const int imageWithBgSize = 240;
+const int brandingHeight = 80;
+const int brandingWidth = 200;
 const String splashFileName = 'splash.png';
 const String splash12FileName = 'android12splash.png';
 const String brandingFileName = 'branding.png';

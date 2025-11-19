@@ -14,6 +14,8 @@ Future<void> applyImageAndroid({
   required String imagePath,
   required String initialPath,
   required String fileName,
+  required int width,
+  required int height,
   bool dark = false,
   bool android12 = false,
 }) async {
@@ -25,6 +27,8 @@ Future<void> applyImageAndroid({
   return _saveImageAndroid(
     templates: templates,
     img: img,
+    width: width,
+    height: height,
     initialPath: initialPath,
     fileName: fileName,
     androidResFolder: constants.androidResFolder,
@@ -47,6 +51,8 @@ List<constants.AndroidDrawableTemplate> _getAssociatedTemplates({
 Future<void> _saveImageAndroid({
   required List<constants.AndroidDrawableTemplate> templates,
   required image.Image img,
+  required int width,
+  required int height,
   required String initialPath,
   required fileName,
   required String androidResFolder,
@@ -54,8 +60,8 @@ Future<void> _saveImageAndroid({
   for (final template in templates) {
     final newFile = image.copyResize(
       img,
-      width: img.width * template.pixelDensity ~/ 4,
-      height: img.height * template.pixelDensity ~/ 4,
+      width: width * template.pixelDensity ~/ 4,
+      height: height * template.pixelDensity ~/ 4,
       interpolation: image.Interpolation.average,
     );
     final file = File(
