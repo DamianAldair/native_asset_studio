@@ -37,5 +37,6 @@
   "size": "Tamaño",
   "splashScreen": "Splash",
   "successfullyOutputMsg": "Se han generados los archivos.",
-  "unset": "No asignar"
+  "unset": "No asignar",
+  "whiteSafeZone": "Zona segura blanca"
 }

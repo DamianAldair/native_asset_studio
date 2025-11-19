@@ -105,4 +105,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get unset => 'No asignar';
+
+  @override
+  String get whiteSafeZone => 'Zona segura blanca';
 }

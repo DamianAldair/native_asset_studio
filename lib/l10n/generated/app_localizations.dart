@@ -279,6 +279,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No asignar'**
   String get unset;
+
+  /// No description provided for @whiteSafeZone.
+  ///
+  /// In es, this message translates to:
+  /// **'Zona segura blanca'**
+  String get whiteSafeZone;
 }
 
 class _AppLocalizationsDelegate
