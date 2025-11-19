@@ -1,9 +1,9 @@
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:multi_value_listenable_builder/multi_value_listenable_builder.dart';
 
 import '../../themes.dart';
 import '../../utils/extensions/build_context.dart';
+import '../../utils/file_chooser.dart' as file_chooser;
 import '../../utils/text_field.dart';
 import '../../widgets/icons.dart';
 
@@ -63,12 +63,12 @@ class _IconsScreenState extends State<IconsScreen> {
                     readOnly: true,
                     decoration: TextFieldUtil.basicInputDecoration(
                       loc.legacyIcon,
-                      suffixIconBuilder: () => _pickerButton(
-                        () => _selectFile(
+                      suffixIconBuilder: () => file_chooser.pickerButton(
+                        () => file_chooser.selectFile(
                           controller: widget.legacyIcon,
                           dialogTitle: loc.selectX(loc.legacyIcon),
                         ),
-                        () => _removePath(widget.legacyIcon),
+                        () => file_chooser.removePath(widget.legacyIcon),
                       ),
                     ),
                   ),
@@ -77,12 +77,12 @@ class _IconsScreenState extends State<IconsScreen> {
                     readOnly: true,
                     decoration: TextFieldUtil.basicInputDecoration(
                       loc.adaptiveIconBackground,
-                      suffixIconBuilder: () => _pickerButton(
-                        () => _selectFile(
+                      suffixIconBuilder: () => file_chooser.pickerButton(
+                        () => file_chooser.selectFile(
                           controller: widget.aIconBg,
                           dialogTitle: loc.selectX(loc.adaptiveIconBackground),
                         ),
-                        () => _removePath(widget.aIconBg),
+                        () => file_chooser.removePath(widget.aIconBg),
                       ),
                     ),
                   ),
@@ -91,12 +91,12 @@ class _IconsScreenState extends State<IconsScreen> {
                     readOnly: true,
                     decoration: TextFieldUtil.basicInputDecoration(
                       loc.adaptiveIconForeground,
-                      suffixIconBuilder: () => _pickerButton(
-                        () => _selectFile(
+                      suffixIconBuilder: () => file_chooser.pickerButton(
+                        () => file_chooser.selectFile(
                           controller: widget.aIconFg,
                           dialogTitle: loc.selectX(loc.adaptiveIconForeground),
                         ),
-                        () => _removePath(widget.aIconFg),
+                        () => file_chooser.removePath(widget.aIconFg),
                       ),
                     ),
                   ),
@@ -105,14 +105,14 @@ class _IconsScreenState extends State<IconsScreen> {
                     readOnly: true,
                     decoration: TextFieldUtil.basicInputDecoration(
                       loc.adaptiveIconForegroundMonochrome,
-                      suffixIconBuilder: () => _pickerButton(
-                        () => _selectFile(
+                      suffixIconBuilder: () => file_chooser.pickerButton(
+                        () => file_chooser.selectFile(
                           controller: widget.aIconFgMono,
                           dialogTitle: loc.selectX(
                             loc.adaptiveIconForegroundMonochrome,
                           ),
                         ),
-                        () => _removePath(widget.aIconFgMono),
+                        () => file_chooser.removePath(widget.aIconFgMono),
                       ),
                     ),
                   ),
@@ -266,33 +266,4 @@ class _IconsScreenState extends State<IconsScreen> {
       ),
     );
   }
-
-  Widget _pickerButton(
-    void Function()? onPressed, [
-    void Function()? onSecondaryTap,
-  ]) {
-    final iconButton = IconButton(
-      icon: const Icon(Icons.file_open_outlined),
-      onPressed: onPressed,
-    );
-    if (onSecondaryTap == null) return iconButton;
-    return GestureDetector(
-      onSecondaryTap: onSecondaryTap,
-      child: iconButton,
-    );
-  }
-
-  Future<void> _selectFile({
-    required TextEditingController controller,
-    required String dialogTitle,
-  }) async {
-    final fileResult = await FilePicker.platform.pickFiles(
-      dialogTitle: dialogTitle,
-      type: FileType.image,
-    );
-    if (fileResult == null) return;
-    controller.text = fileResult.xFiles.single.path;
-  }
-
-  void _removePath(TextEditingController controller) => controller.text = '';
 }

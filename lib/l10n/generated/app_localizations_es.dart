@@ -22,13 +22,46 @@ class AppLocalizationsEs extends AppLocalizations {
   String get android => 'Android';
 
   @override
+  String get background => 'Fondo';
+
+  @override
+  String get backgroundDark => 'Fondo (Oscuro)';
+
+  @override
+  String get brand => 'Marca';
+
+  @override
+  String get brandDark => 'Marca (Oscuro)';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get color => 'Color';
+
+  @override
+  String get colorDark => 'Color (Oscuro)';
+
+  @override
+  String get darkMode => 'Modo oscuro';
+
+  @override
   String get done => 'Listo';
+
+  @override
+  String get fullScreen => 'Pantalla completa';
 
   @override
   String get generateFiles => 'Generar archivos';
 
   @override
   String get googlePlayStoreIcon => 'Ícono de Google Play Store';
+
+  @override
+  String get image => 'Imagen';
+
+  @override
+  String get imageDark => 'Imagen (Oscuro)';
 
   @override
   String get info => 'Información';
@@ -43,8 +76,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get monochrome => 'Monocromático';
 
   @override
-  String get noOutputMsg =>
+  String get noOutputIconsMsg =>
       'Se necesita establecer el archivo del ícono heredado o los archivos de primer plano y fondo del ícono adaptativo para generar una salida.';
+
+  @override
+  String get noOutputSplashMsg =>
+      'Se necesita establecer el archivo del imagen para generar una salida.';
 
   @override
   String get ok => 'Aceptar';
@@ -65,4 +102,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get successfullyOutputMsg => 'Se han generados los archivos.';
+
+  @override
+  String get unset => 'No asignar';
 }

@@ -26,8 +26,8 @@ class _MainScreenState extends State<MainScreen> {
   late final TextEditingController splashImgDark;
   late final TextEditingController splashBgImg;
   late final TextEditingController splashBgImgDark;
-  late final TextEditingController splashColor;
-  late final TextEditingController splashColorDark;
+  late final ValueNotifier<Color> splashColor;
+  late final ValueNotifier<Color> splashColorDark;
   late final TextEditingController splashBrand;
   late final TextEditingController splashBrandDark;
   late final ValueNotifier<bool> splashFullscreen;
@@ -51,8 +51,8 @@ class _MainScreenState extends State<MainScreen> {
     splashImgDark = TextEditingController();
     splashBgImg = TextEditingController();
     splashBgImgDark = TextEditingController();
-    splashColor = TextEditingController();
-    splashColorDark = TextEditingController();
+    splashColor = ValueNotifier<Color>(Colors.white);
+    splashColorDark = ValueNotifier<Color>(Colors.black);
     splashBrand = TextEditingController();
     splashBrandDark = TextEditingController();
     splashFullscreen = ValueNotifier<bool>(false);
@@ -99,6 +99,15 @@ class _MainScreenState extends State<MainScreen> {
                 aIconBg: aIconBg,
                 aIconFg: aIconFg,
                 aIconFgMono: aIconFgMono,
+                splashImg: splashImg,
+                splashImgDark: splashImgDark,
+                splashBgImg: splashBgImg,
+                splashBgImgDark: splashBgImgDark,
+                splashColor: splashColor,
+                splashColorDark: splashColorDark,
+                splashBrand: splashBrand,
+                splashBrandDark: splashBrandDark,
+                splashFullscreen: splashFullscreen,
               ),
             ],
           );
@@ -179,7 +188,29 @@ class _MainScreenState extends State<MainScreen> {
           aIconFgPath: aIconFg.text.trim(),
           aIconFgmPath: aIconFgMono.text.trim(),
         ),
-        TargetAssetType.splash => generator.saveAndroidSplash(),
+        TargetAssetType.splash => generator.saveAndroidSplash(
+          context,
+          fullscreen: splashFullscreen.value,
+          imagePath: splashImg.text.trim(),
+          darkImagePath: splashImgDark.text.trim(),
+          android12ImagePath: splashImg.text.trim(),
+          android12DarkImagePath: splashImgDark.text.trim(),
+          android12IconBackgroundColor: null,
+          darkAndroid12IconBackgroundColor: null,
+          gravity: 'center',
+          color: splashColor.value,
+          darkColor: splashColorDark.value,
+          android12BackgroundColor: splashColor.value,
+          android12DarkBackgroundColor: splashColorDark.value,
+          backgroundImage: splashBgImg.text.trim(),
+          darkBackgroundImage: splashBgImgDark.text.trim(),
+          brandingImagePath: splashBrand.text.trim(),
+          brandingDarkImagePath: splashBrandDark.text.trim(),
+          android12BrandingImagePath: splashBrand.text.trim(),
+          android12DarkBrandingImagePath: splashBrandDark.text.trim(),
+          brandingBottomPadding: 'branding_bottom_padding_android',
+          brandingGravity: 'bottom',
+        ),
       };
     }
     return Future.value();

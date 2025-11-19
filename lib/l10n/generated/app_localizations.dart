@@ -118,11 +118,65 @@ abstract class AppLocalizations {
   /// **'Android'**
   String get android;
 
+  /// No description provided for @background.
+  ///
+  /// In es, this message translates to:
+  /// **'Fondo'**
+  String get background;
+
+  /// No description provided for @backgroundDark.
+  ///
+  /// In es, this message translates to:
+  /// **'Fondo (Oscuro)'**
+  String get backgroundDark;
+
+  /// No description provided for @brand.
+  ///
+  /// In es, this message translates to:
+  /// **'Marca'**
+  String get brand;
+
+  /// No description provided for @brandDark.
+  ///
+  /// In es, this message translates to:
+  /// **'Marca (Oscuro)'**
+  String get brandDark;
+
+  /// No description provided for @cancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get cancel;
+
+  /// No description provided for @color.
+  ///
+  /// In es, this message translates to:
+  /// **'Color'**
+  String get color;
+
+  /// No description provided for @colorDark.
+  ///
+  /// In es, this message translates to:
+  /// **'Color (Oscuro)'**
+  String get colorDark;
+
+  /// No description provided for @darkMode.
+  ///
+  /// In es, this message translates to:
+  /// **'Modo oscuro'**
+  String get darkMode;
+
   /// No description provided for @done.
   ///
   /// In es, this message translates to:
   /// **'Listo'**
   String get done;
+
+  /// No description provided for @fullScreen.
+  ///
+  /// In es, this message translates to:
+  /// **'Pantalla completa'**
+  String get fullScreen;
 
   /// No description provided for @generateFiles.
   ///
@@ -135,6 +189,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ícono de Google Play Store'**
   String get googlePlayStoreIcon;
+
+  /// No description provided for @image.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen'**
+  String get image;
+
+  /// No description provided for @imageDark.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen (Oscuro)'**
+  String get imageDark;
 
   /// No description provided for @info.
   ///
@@ -160,11 +226,17 @@ abstract class AppLocalizations {
   /// **'Monocromático'**
   String get monochrome;
 
-  /// No description provided for @noOutputMsg.
+  /// No description provided for @noOutputIconsMsg.
   ///
   /// In es, this message translates to:
   /// **'Se necesita establecer el archivo del ícono heredado o los archivos de primer plano y fondo del ícono adaptativo para generar una salida.'**
-  String get noOutputMsg;
+  String get noOutputIconsMsg;
+
+  /// No description provided for @noOutputSplashMsg.
+  ///
+  /// In es, this message translates to:
+  /// **'Se necesita establecer el archivo del imagen para generar una salida.'**
+  String get noOutputSplashMsg;
 
   /// No description provided for @ok.
   ///
@@ -201,6 +273,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Se han generados los archivos.'**
   String get successfullyOutputMsg;
+
+  /// No description provided for @unset.
+  ///
+  /// In es, this message translates to:
+  /// **'No asignar'**
+  String get unset;
 }
 
 class _AppLocalizationsDelegate

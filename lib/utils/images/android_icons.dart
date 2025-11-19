@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:image/image.dart';
-import 'package:path/path.dart' as path;
 
 import 'android_constants.dart' as constants;
+import 'utils.dart' as utils;
 import 'xml_templates.dart' as xml_template;
 
 Image _createResizedImage(int iconSize, Image image) {
@@ -26,7 +26,7 @@ Future<void> _saveNewImage(
 ) async {
   final Image newFile = _createResizedImage(template.size, image);
   final pngFile = await File(
-    _fullPath(
+    utils.fullPath(
       initialPath,
       '${constants.androidResFolder}${template.directoryName}/$iconFilePath',
     ),
@@ -36,16 +36,6 @@ Future<void> _saveNewImage(
 
 Future<Image?> _decodeImageFile(String filePath) async =>
     decodeImage(await File(filePath).readAsBytes());
-
-String _fullPath(String initialPath, String relativePath) {
-  final separator = RegExp(r'[/\\]');
-  final initial = initialPath.replaceAll(separator, path.separator);
-  final relative = relativePath.replaceAll(separator, path.separator);
-  return path.joinAll([
-    ...initial.split(path.separator),
-    ...relative.split(path.separator),
-  ]);
-}
 
 Future<void> createDefaultIcons(String initialPath, String filePath) async {
   final image = await _decodeImageFile(filePath);
@@ -180,7 +170,7 @@ Future<void> createMipmapXmlFile({
   }
 
   final mipmapXmlFile = File(
-    _fullPath(
+    utils.fullPath(
       initialPath,
       '${constants.androidAdaptiveXmlFolder}${constants.androidDefaultIconName}.xml',
     ),

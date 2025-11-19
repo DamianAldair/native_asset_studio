@@ -17,6 +17,30 @@ const String androidAdaptiveBackgroundFileName = 'ic_launcher_background.png';
 const String androidAdaptiveMonochromeFileName = 'ic_launcher_monochrome.png';
 const String androidAdaptiveXmlFolder = '${androidResFolder}mipmap-anydpi-v26/';
 
+const String splashFileName = 'splash.png';
+const String splash12FileName = 'android12splash.png';
+const String brandingFileName = 'branding.png';
+const String branding12FileName = 'android12branding.png';
+const String androidDrawableFolder = '${androidResFolder}drawable/';
+const String androidNightDrawableFolder = '${androidResFolder}drawable-night/';
+const String androidV21DrawableFolder = '${androidResFolder}drawable-v21/';
+const String androidNightV21DrawableFolder =
+    '${androidResFolder}drawable-night-v21/';
+const String androidLaunchBackgroundFile =
+    '${androidDrawableFolder}launch_background.xml';
+const String androidLaunchDarkBackgroundFile =
+    '${androidNightDrawableFolder}launch_background.xml';
+const String androidV21LaunchBackgroundFile =
+    '${androidV21DrawableFolder}launch_background.xml';
+const String androidV21LaunchDarkBackgroundFile =
+    '${androidNightV21DrawableFolder}launch_background.xml';
+const String androidV31StylesFile = '${androidResFolder}values-v31/styles.xml';
+const String androidV31StylesNightFile =
+    '${androidResFolder}values-night-v31/styles.xml';
+const String androidStylesFile = '${androidResFolder}values/styles.xml';
+const String androidNightStylesFile =
+    '${androidResFolder}values-night/styles.xml';
+
 class AndroidIconTemplate {
   final String directoryName;
   final int size;

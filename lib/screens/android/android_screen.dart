@@ -6,10 +6,21 @@ import 'splash_screen.dart';
 
 class AndroidScreen extends StatelessWidget {
   final ValueNotifier<TargetAssetType> assetTypeNotifier;
+
   final TextEditingController legacyIcon;
   final TextEditingController aIconBg;
   final TextEditingController aIconFg;
   final TextEditingController aIconFgMono;
+
+  final TextEditingController splashImg;
+  final TextEditingController splashImgDark;
+  final TextEditingController splashBgImg;
+  final TextEditingController splashBgImgDark;
+  final ValueNotifier<Color> splashColor;
+  final ValueNotifier<Color> splashColorDark;
+  final TextEditingController splashBrand;
+  final TextEditingController splashBrandDark;
+  final ValueNotifier<bool> splashFullscreen;
 
   const AndroidScreen(
     this.assetTypeNotifier, {
@@ -18,6 +29,15 @@ class AndroidScreen extends StatelessWidget {
     required this.aIconBg,
     required this.aIconFg,
     required this.aIconFgMono,
+    required this.splashImg,
+    required this.splashImgDark,
+    required this.splashBgImg,
+    required this.splashBgImgDark,
+    required this.splashColor,
+    required this.splashColorDark,
+    required this.splashBrand,
+    required this.splashBrandDark,
+    required this.splashFullscreen,
   });
 
   @override
@@ -35,7 +55,17 @@ class AndroidScreen extends StatelessWidget {
                 aIconFg: aIconFg,
                 aIconFgMono: aIconFgMono,
               ),
-              const SplashScreen(),
+              SplashScreen(
+                splashImg: splashImg,
+                splashImgDark: splashImgDark,
+                splashBgImg: splashBgImg,
+                splashBgImgDark: splashBgImgDark,
+                splashColor: splashColor,
+                splashColorDark: splashColorDark,
+                splashBrand: splashBrand,
+                splashBrandDark: splashBrandDark,
+                splashFullscreen: splashFullscreen,
+              ),
             ],
           );
         },
