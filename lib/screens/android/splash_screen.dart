@@ -61,120 +61,118 @@ class _SplashScreenState extends State<SplashScreen> {
       body: Row(
         children: [
           Expanded(
-            child: SingleChildScrollView(
-              child: Padding(
-                padding: const .all(AppTheme.defaultSpace),
-                child: Column(
-                  spacing: AppTheme.defaultSpace,
-                  children: [
-                    TextFormField(
-                      controller: widget.splashImg,
-                      readOnly: true,
-                      decoration: TextFieldUtil.basicInputDecoration(
-                        loc.image,
-                        suffixIconBuilder: () => file_chooser.pickerButton(
-                          () => file_chooser.selectFile(
-                            controller: widget.splashImg,
-                            dialogTitle: loc.selectX(loc.image),
-                          ),
-                          () => file_chooser.removePath(widget.splashImg),
+            child: Padding(
+              padding: const .all(AppTheme.defaultSpace),
+              child: Column(
+                spacing: AppTheme.defaultSpace,
+                children: [
+                  TextFormField(
+                    controller: widget.splashImg,
+                    readOnly: true,
+                    decoration: TextFieldUtil.basicInputDecoration(
+                      loc.image,
+                      suffixIconBuilder: () => file_chooser.pickerButton(
+                        () => file_chooser.selectFile(
+                          controller: widget.splashImg,
+                          dialogTitle: loc.selectX(loc.image),
                         ),
+                        () => file_chooser.removePath(widget.splashImg),
                       ),
                     ),
-                    TextFormField(
-                      controller: widget.splashImgDark,
-                      readOnly: true,
-                      decoration: TextFieldUtil.basicInputDecoration(
-                        loc.imageDark,
-                        suffixIconBuilder: () => file_chooser.pickerButton(
-                          () => file_chooser.selectFile(
-                            controller: widget.splashImgDark,
-                            dialogTitle: loc.selectX(loc.imageDark),
-                          ),
-                          () => file_chooser.removePath(widget.splashImgDark),
+                  ),
+                  TextFormField(
+                    controller: widget.splashImgDark,
+                    readOnly: true,
+                    decoration: TextFieldUtil.basicInputDecoration(
+                      loc.imageDark,
+                      suffixIconBuilder: () => file_chooser.pickerButton(
+                        () => file_chooser.selectFile(
+                          controller: widget.splashImgDark,
+                          dialogTitle: loc.selectX(loc.imageDark),
                         ),
+                        () => file_chooser.removePath(widget.splashImgDark),
                       ),
                     ),
-                    // TextFormField(
-                    //   controller: widget.splashBgImg,
-                    //   readOnly: true,
-                    //   decoration: TextFieldUtil.basicInputDecoration(
-                    //     loc.background,
-                    //     suffixIconBuilder: () => file_chooser.pickerButton(
-                    //       () => file_chooser.selectFile(
-                    //         controller: widget.splashBgImg,
-                    //         dialogTitle: loc.selectX(loc.background),
-                    //       ),
-                    //       () => file_chooser.removePath(widget.splashBgImg),
-                    //     ),
-                    //   ),
-                    // ),
-                    // TextFormField(
-                    //   controller: widget.splashBgImgDark,
-                    //   readOnly: true,
-                    //   decoration: TextFieldUtil.basicInputDecoration(
-                    //     loc.backgroundDark,
-                    //     suffixIconBuilder: () => file_chooser.pickerButton(
-                    //       () => file_chooser.selectFile(
-                    //         controller: widget.splashBgImgDark,
-                    //         dialogTitle: loc.selectX(loc.backgroundDark),
-                    //       ),
-                    //       () => file_chooser.removePath(widget.splashBgImgDark),
-                    //     ),
-                    //   ),
-                    // ),
-                    ColorPickerListTile(
-                      controller: widget.splashColor,
-                      title: loc.color,
-                    ),
-                    ColorPickerListTile(
-                      controller: widget.splashColorDark,
-                      title: loc.colorDark,
-                    ),
-                    TextFormField(
-                      controller: widget.splashBrand,
-                      readOnly: true,
-                      decoration: TextFieldUtil.basicInputDecoration(
-                        loc.brand,
-                        suffixIconBuilder: () => file_chooser.pickerButton(
-                          () => file_chooser.selectFile(
-                            controller: widget.splashBrand,
-                            dialogTitle: loc.selectX(loc.brand),
-                          ),
-                          () => file_chooser.removePath(widget.splashBrand),
+                  ),
+                  // TextFormField(
+                  //   controller: widget.splashBgImg,
+                  //   readOnly: true,
+                  //   decoration: TextFieldUtil.basicInputDecoration(
+                  //     loc.background,
+                  //     suffixIconBuilder: () => file_chooser.pickerButton(
+                  //       () => file_chooser.selectFile(
+                  //         controller: widget.splashBgImg,
+                  //         dialogTitle: loc.selectX(loc.background),
+                  //       ),
+                  //       () => file_chooser.removePath(widget.splashBgImg),
+                  //     ),
+                  //   ),
+                  // ),
+                  // TextFormField(
+                  //   controller: widget.splashBgImgDark,
+                  //   readOnly: true,
+                  //   decoration: TextFieldUtil.basicInputDecoration(
+                  //     loc.backgroundDark,
+                  //     suffixIconBuilder: () => file_chooser.pickerButton(
+                  //       () => file_chooser.selectFile(
+                  //         controller: widget.splashBgImgDark,
+                  //         dialogTitle: loc.selectX(loc.backgroundDark),
+                  //       ),
+                  //       () => file_chooser.removePath(widget.splashBgImgDark),
+                  //     ),
+                  //   ),
+                  // ),
+                  ColorPickerListTile(
+                    controller: widget.splashColor,
+                    title: loc.color,
+                  ),
+                  ColorPickerListTile(
+                    controller: widget.splashColorDark,
+                    title: loc.colorDark,
+                  ),
+                  TextFormField(
+                    controller: widget.splashBrand,
+                    readOnly: true,
+                    decoration: TextFieldUtil.basicInputDecoration(
+                      loc.brand,
+                      suffixIconBuilder: () => file_chooser.pickerButton(
+                        () => file_chooser.selectFile(
+                          controller: widget.splashBrand,
+                          dialogTitle: loc.selectX(loc.brand),
                         ),
+                        () => file_chooser.removePath(widget.splashBrand),
                       ),
                     ),
-                    TextFormField(
-                      controller: widget.splashBrandDark,
-                      readOnly: true,
-                      decoration: TextFieldUtil.basicInputDecoration(
-                        loc.brandDark,
-                        suffixIconBuilder: () => file_chooser.pickerButton(
-                          () => file_chooser.selectFile(
-                            controller: widget.splashBrandDark,
-                            dialogTitle: loc.selectX(loc.brandDark),
-                          ),
-                          () => file_chooser.removePath(widget.splashBrandDark),
+                  ),
+                  TextFormField(
+                    controller: widget.splashBrandDark,
+                    readOnly: true,
+                    decoration: TextFieldUtil.basicInputDecoration(
+                      loc.brandDark,
+                      suffixIconBuilder: () => file_chooser.pickerButton(
+                        () => file_chooser.selectFile(
+                          controller: widget.splashBrandDark,
+                          dialogTitle: loc.selectX(loc.brandDark),
                         ),
+                        () => file_chooser.removePath(widget.splashBrandDark),
                       ),
                     ),
-                    ValueListenableBuilder(
-                      valueListenable: widget.splashFullscreen,
-                      builder: (_, bool value, _) {
-                        return CheckboxListTile(
-                          controlAffinity: ListTileControlAffinity.leading,
-                          value: value,
-                          title: Text(loc.fullScreen),
-                          onChanged: (bool? newValue) {
-                            if (newValue == null) return;
-                            widget.splashFullscreen.value = newValue;
-                          },
-                        );
-                      },
-                    ),
-                  ],
-                ),
+                  ),
+                  ValueListenableBuilder(
+                    valueListenable: widget.splashFullscreen,
+                    builder: (_, bool value, _) {
+                      return CheckboxListTile(
+                        controlAffinity: ListTileControlAffinity.leading,
+                        value: value,
+                        title: Text(loc.fullScreen),
+                        onChanged: (bool? newValue) {
+                          if (newValue == null) return;
+                          widget.splashFullscreen.value = newValue;
+                        },
+                      );
+                    },
+                  ),
+                ],
               ),
             ),
           ),
