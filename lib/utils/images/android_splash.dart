@@ -5,6 +5,7 @@ import 'package:image/image.dart' as image;
 import 'package:path/path.dart' as p;
 import 'package:xml/xml.dart';
 
+import '../extensions/string.dart';
 import 'android_constants.dart' as constants;
 import 'utils.dart' as utils;
 import 'xml_templates.dart' as xml_templates;
@@ -291,7 +292,7 @@ Future<void> _updateStylesFile({
     );
   }
 
-  if (android12BrandingImagePath == null) {
+  if (android12BrandingImagePath.isNotEmptyAndNotNull) {
     _removeElement(
       launchTheme: launchTheme,
       name: 'android:windowSplashScreenBrandingImage',
