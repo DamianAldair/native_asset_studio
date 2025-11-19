@@ -28,6 +28,7 @@ class IconsScreen extends StatefulWidget {
 class _IconsScreenState extends State<IconsScreen> {
   late final ValueNotifier<bool> googlePlay;
   late final ValueNotifier<bool> safeZone;
+  late final ValueNotifier<bool> safeZoneWhite;
   late final ValueNotifier<bool> monochrome;
 
   @override
@@ -35,6 +36,7 @@ class _IconsScreenState extends State<IconsScreen> {
     super.initState();
     googlePlay = ValueNotifier<bool>(false);
     safeZone = ValueNotifier<bool>(true);
+    safeZoneWhite = ValueNotifier<bool>(false);
     monochrome = ValueNotifier<bool>(false);
   }
 
@@ -42,6 +44,7 @@ class _IconsScreenState extends State<IconsScreen> {
   void dispose() {
     googlePlay.dispose();
     safeZone.dispose();
+    safeZoneWhite.dispose();
     monochrome.dispose();
     super.dispose();
   }
@@ -157,6 +160,24 @@ class _IconsScreenState extends State<IconsScreen> {
                       ),
                     ),
                     Expanded(
+                      child: MultiValueListenableBuilder(
+                        valueListenables: [safeZone, safeZoneWhite],
+                        builder: (_, values, _) {
+                          return CheckboxListTile(
+                            controlAffinity: ListTileControlAffinity.leading,
+                            value: values[1] as bool,
+                            title: Text(loc.whiteSafeZone),
+                            onChanged: !(values[0] as bool)
+                                ? null
+                                : (bool? newValue) {
+                                    if (newValue == null) return;
+                                    safeZoneWhite.value = newValue;
+                                  },
+                          );
+                        },
+                      ),
+                    ),
+                    Expanded(
                       child: ValueListenableBuilder(
                         valueListenable: monochrome,
                         builder: (_, bool value, _) {
@@ -178,6 +199,7 @@ class _IconsScreenState extends State<IconsScreen> {
                   child: MultiValueListenableBuilder(
                     valueListenables: [
                       safeZone,
+                      safeZoneWhite,
                       widget.legacyIcon,
                       widget.aIconBg,
                       widget.aIconFg,
@@ -187,16 +209,17 @@ class _IconsScreenState extends State<IconsScreen> {
                     ],
                     builder: (_, List<dynamic> values, _) {
                       final safeZoneValue = values[0] as bool;
-                      final legacyIconValue = values[1] as TextEditingValue;
+                      final whiteSafeZoneValue = values[1] as bool;
+                      final legacyIconValue = values[2] as TextEditingValue;
                       final legacyIconPath = legacyIconValue.text;
-                      final aIconBgValue = values[2] as TextEditingValue;
+                      final aIconBgValue = values[3] as TextEditingValue;
                       final aIconBgPath = aIconBgValue.text;
-                      final aIconFgValue = values[3] as TextEditingValue;
+                      final aIconFgValue = values[4] as TextEditingValue;
                       final aIconFgPath = aIconFgValue.text;
-                      final aIconFgMonoValue = values[4] as TextEditingValue;
+                      final aIconFgMonoValue = values[5] as TextEditingValue;
                       final aIconFgMonoPath = aIconFgMonoValue.text;
-                      // final googlePlayValue = values[5] as bool;
-                      final monochromeValue = values[6] as bool;
+                      // final googlePlayValue = values[6] as bool;
+                      final monochromeValue = values[7] as bool;
 
                       final showAdaptive =
                           aIconBgPath.trim().isNotEmpty ||
@@ -214,6 +237,7 @@ class _IconsScreenState extends State<IconsScreen> {
                             if (showAdaptive) ...[
                               IconPreview.circle(
                                 showSafeZone: safeZoneValue,
+                                whiteSafeZone: whiteSafeZoneValue,
                                 monochrome: monochromeValue,
                                 bg: aIconBgPath,
                                 fg: aIconFgPath,
@@ -221,6 +245,7 @@ class _IconsScreenState extends State<IconsScreen> {
                               ),
                               IconPreview.squircle(
                                 showSafeZone: safeZoneValue,
+                                whiteSafeZone: whiteSafeZoneValue,
                                 monochrome: monochromeValue,
                                 bg: aIconBgPath,
                                 fg: aIconFgPath,
@@ -228,6 +253,7 @@ class _IconsScreenState extends State<IconsScreen> {
                               ),
                               IconPreview.roundedSquare(
                                 showSafeZone: safeZoneValue,
+                                whiteSafeZone: whiteSafeZoneValue,
                                 monochrome: monochromeValue,
                                 bg: aIconBgPath,
                                 fg: aIconFgPath,
@@ -235,6 +261,7 @@ class _IconsScreenState extends State<IconsScreen> {
                               ),
                               IconPreview.square(
                                 showSafeZone: safeZoneValue,
+                                whiteSafeZone: whiteSafeZoneValue,
                                 monochrome: monochromeValue,
                                 bg: aIconBgPath,
                                 fg: aIconFgPath,
@@ -242,6 +269,7 @@ class _IconsScreenState extends State<IconsScreen> {
                               ),
                               IconPreview.full(
                                 showSafeZone: safeZoneValue,
+                                whiteSafeZone: whiteSafeZoneValue,
                                 monochrome: monochromeValue,
                                 bg: aIconBgPath,
                                 fg: aIconFgPath,

@@ -11,7 +11,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await windowManager.ensureInitialized();
 
-  const size = Size(800, 600);
+  const size = Size(900, 600);
   windowManager.waitUntilReadyToShow(
     const WindowOptions(
       minimumSize: size,
@@ -25,11 +25,11 @@ Future<void> main() async {
     ]),
   );
 
-  runApp(const PubOfflineApp());
+  runApp(const NativeAssetStudioApp());
 }
 
-class PubOfflineApp extends StatelessWidget {
-  const PubOfflineApp({super.key});
+class NativeAssetStudioApp extends StatelessWidget {
+  const NativeAssetStudioApp({super.key});
 
   @override
   Widget build(BuildContext context) {
