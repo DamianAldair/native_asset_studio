@@ -143,7 +143,7 @@ Future<void> applyLaunchBackgroundXml({
   required String gravity,
   required bool showImage,
   bool showBranding = false,
-  String? brandingBottomPadding,
+  int? brandingBottomPadding,
   String brandingGravity = 'bottom',
 }) async {
   String brandingGravityValue = brandingGravity;
@@ -172,7 +172,7 @@ Future<void> applyLaunchBackgroundXml({
         .androidBrandingItemXml()
         .replaceAll(
           "{bottom_padding}",
-          brandingBottomPadding ?? "0",
+          (brandingBottomPadding ?? 0).toString(),
         );
     final brandingItem = XmlDocument.parse(
       androidBrandingItemXml,

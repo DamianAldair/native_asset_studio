@@ -208,7 +208,7 @@ class _MainScreenState extends State<MainScreen> {
           brandingDarkImagePath: splashBrandDark.text.trim(),
           android12BrandingImagePath: splashBrand.text.trim(),
           android12DarkBrandingImagePath: splashBrandDark.text.trim(),
-          brandingBottomPadding: 'branding_bottom_padding_android',
+          brandingBottomPadding: null,
           brandingGravity: 'bottom',
         ),
       };
