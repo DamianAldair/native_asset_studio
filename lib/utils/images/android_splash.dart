@@ -292,7 +292,7 @@ Future<void> _updateStylesFile({
     );
   }
 
-  if (android12BrandingImagePath.isNotEmptyAndNotNull) {
+  if (android12BrandingImagePath.isEmptyOrNull) {
     _removeElement(
       launchTheme: launchTheme,
       name: 'android:windowSplashScreenBrandingImage',
