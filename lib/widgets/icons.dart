@@ -14,9 +14,16 @@ enum IconType {
   full,
 }
 
+const reservedSpace = 108;
+const maskLimit = 72;
+const iconSafeZone = 66;
+const idealIconSpaceMax = 52;
+const idealIconSpaceMin = 36;
+
 class IconPreview extends StatelessWidget {
   final IconType _type;
   final bool showSafeZone;
+  final bool whiteSafeZone;
   final bool monochrome;
   final String bg;
   final String fg;
@@ -28,6 +35,7 @@ class IconPreview extends StatelessWidget {
     required this.bg,
   }) : _type = IconType.googlePlayStore,
        showSafeZone = false,
+       whiteSafeZone = false,
        monochrome = false,
        fgm = '';
 
@@ -36,6 +44,7 @@ class IconPreview extends StatelessWidget {
     required this.fg,
   }) : _type = IconType.legacy,
        showSafeZone = false,
+       whiteSafeZone = false,
        monochrome = false,
        bg = '',
        fgm = '';
@@ -43,6 +52,7 @@ class IconPreview extends StatelessWidget {
   const IconPreview.circle({
     super.key,
     required this.showSafeZone,
+    required this.whiteSafeZone,
     required this.monochrome,
     required this.bg,
     required this.fg,
@@ -52,6 +62,7 @@ class IconPreview extends StatelessWidget {
   const IconPreview.squircle({
     super.key,
     required this.showSafeZone,
+    required this.whiteSafeZone,
     required this.monochrome,
     required this.bg,
     required this.fg,
@@ -61,6 +72,7 @@ class IconPreview extends StatelessWidget {
   const IconPreview.roundedSquare({
     super.key,
     required this.showSafeZone,
+    required this.whiteSafeZone,
     required this.monochrome,
     required this.bg,
     required this.fg,
@@ -70,6 +82,7 @@ class IconPreview extends StatelessWidget {
   const IconPreview.square({
     super.key,
     required this.showSafeZone,
+    required this.whiteSafeZone,
     required this.monochrome,
     required this.bg,
     required this.fg,
@@ -79,6 +92,7 @@ class IconPreview extends StatelessWidget {
   const IconPreview.full({
     super.key,
     required this.showSafeZone,
+    required this.whiteSafeZone,
     required this.monochrome,
     required this.bg,
     required this.fg,
@@ -107,15 +121,10 @@ class IconPreview extends StatelessWidget {
       }
     }
     if (showSafeZone) {
-      const reservedSpace = 108;
-      const maskLimit = 72;
-      const iconSafeZone = 66;
-      const idealIconSpaceMax = 52;
-      const idealIconSpaceMin = 36;
       final decoration = BoxDecoration(
         border: Border.all(
-          color: Colors.black.withAlpha(100),
-          width: 3,
+          color: whiteSafeZone ? Colors.white : Colors.black.withAlpha(100),
+          width: 1,
         ),
       );
       final circularBorderRadius = BorderRadius.circular(size);
@@ -193,7 +202,7 @@ class IconPreview extends StatelessWidget {
           IconType.roundedSquare,
           IconType.square,
         ].contains(_type)
-        ? 4.55 / 3
+        ? (reservedSpace + iconSafeZone) / reservedSpace
         : 1.0;
 
     Widget icon = Transform.scale(
