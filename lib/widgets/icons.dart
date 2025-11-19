@@ -202,7 +202,7 @@ class IconPreview extends StatelessWidget {
           IconType.roundedSquare,
           IconType.square,
         ].contains(_type)
-        ? (reservedSpace + iconSafeZone) / reservedSpace
+        ? reservedSpace / maskLimit
         : 1.0;
 
     Widget icon = Transform.scale(
