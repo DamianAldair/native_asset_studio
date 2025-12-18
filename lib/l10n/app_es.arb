@@ -1,5 +1,6 @@
 {
   "@@locale": "es",
+  "adaptiveIcon": "Ícono adaptativo",
   "adaptiveIconBackground": "Fondo de ícono adaptativo",
   "adaptiveIconForeground": "Primer plano de ícono adaptativo",
   "adaptiveIconForegroundMonochrome": "Primer plano monocromático de ícono adaptativo",
@@ -16,15 +17,18 @@
   "fullScreen": "Pantalla completa",
   "generateFiles": "Generar archivos",
   "googlePlayStoreIcon": "Ícono de Google Play Store",
+  "icon": "Ícono",
   "image": "Imagen",
   "imageDark": "Imagen (Oscuro)",
   "info": "Información",
+  "inset": "Borde",
   "launcherIcons": "Íconos",
-  "legacyIcon": "Ícono heredado (API <= 25)",
+  "legacyIcons": "Íconos heredados (API <= 25)",
   "monochrome": "Monocromático",
   "noOutputIconsMsg": "Se necesita establecer el archivo del ícono heredado o los archivos de primer plano y fondo del ícono adaptativo para generar una salida.",
   "noOutputSplashMsg": "Se necesita establecer el archivo del imagen para generar una salida.",
   "ok": "Aceptar",
+  "roundIcon": "Ícono redondeado",
   "selectX": "Seleccione: {text}",
   "@selectX": {
     "placeholders": {

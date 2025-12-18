@@ -22,6 +22,10 @@ abstract class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         border: OutlineInputBorder(borderRadius: borderRadius),
       ),
+      sliderTheme: const SliderThemeData(
+        // ignore: deprecated_member_use
+        year2023: false,
+      ),
     );
   }
 }

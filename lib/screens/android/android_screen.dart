@@ -11,6 +11,7 @@ class AndroidScreen extends StatelessWidget {
   final TextEditingController aIconBg;
   final TextEditingController aIconFg;
   final TextEditingController aIconFgMono;
+  final ValueNotifier<int> insetPercentage;
 
   final TextEditingController splashImg;
   final TextEditingController splashImgDark;
@@ -29,6 +30,7 @@ class AndroidScreen extends StatelessWidget {
     required this.aIconBg,
     required this.aIconFg,
     required this.aIconFgMono,
+    required this.insetPercentage,
     required this.splashImg,
     required this.splashImgDark,
     required this.splashBgImg,
@@ -54,6 +56,7 @@ class AndroidScreen extends StatelessWidget {
                 aIconBg: aIconBg,
                 aIconFg: aIconFg,
                 aIconFgMono: aIconFgMono,
+                insetPercentage: insetPercentage,
               ),
               SplashScreen(
                 splashImg: splashImg,

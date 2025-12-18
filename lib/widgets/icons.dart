@@ -22,6 +22,7 @@ const idealIconSpaceMin = 36;
 
 class IconPreview extends StatelessWidget {
   final IconType _type;
+  final double inset;
   final bool showSafeZone;
   final bool whiteSafeZone;
   final bool monochrome;
@@ -37,6 +38,7 @@ class IconPreview extends StatelessWidget {
        showSafeZone = false,
        whiteSafeZone = false,
        monochrome = false,
+       inset = 0.0,
        fgm = '';
 
   const IconPreview.legacy({
@@ -46,6 +48,7 @@ class IconPreview extends StatelessWidget {
        showSafeZone = false,
        whiteSafeZone = false,
        monochrome = false,
+       inset = 0.0,
        bg = '',
        fgm = '';
 
@@ -54,6 +57,7 @@ class IconPreview extends StatelessWidget {
     required this.showSafeZone,
     required this.whiteSafeZone,
     required this.monochrome,
+    required this.inset,
     required this.bg,
     required this.fg,
     required this.fgm,
@@ -64,6 +68,7 @@ class IconPreview extends StatelessWidget {
     required this.showSafeZone,
     required this.whiteSafeZone,
     required this.monochrome,
+    required this.inset,
     required this.bg,
     required this.fg,
     required this.fgm,
@@ -74,6 +79,7 @@ class IconPreview extends StatelessWidget {
     required this.showSafeZone,
     required this.whiteSafeZone,
     required this.monochrome,
+    required this.inset,
     required this.bg,
     required this.fg,
     required this.fgm,
@@ -84,6 +90,7 @@ class IconPreview extends StatelessWidget {
     required this.showSafeZone,
     required this.whiteSafeZone,
     required this.monochrome,
+    required this.inset,
     required this.bg,
     required this.fg,
     required this.fgm,
@@ -94,6 +101,7 @@ class IconPreview extends StatelessWidget {
     required this.showSafeZone,
     required this.whiteSafeZone,
     required this.monochrome,
+    required this.inset,
     required this.bg,
     required this.fg,
     required this.fgm,
@@ -102,6 +110,8 @@ class IconPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const size = 300.0;
+    final fgScale = 1 - (inset * 2 / 100);
+
     final children = <Widget>[];
 
     final fBg = File(bg);
@@ -113,11 +123,21 @@ class IconPreview extends StatelessWidget {
     }
     if (!monochrome) {
       if (fFg.existsSync()) {
-        children.add(Image.file(fFg));
+        children.add(
+          Transform.scale(
+            scale: fgScale,
+            child: Image.file(fFg),
+          ),
+        );
       }
     } else {
       if (fFgm.existsSync()) {
-        children.add(Image.file(fFgm));
+        children.add(
+          Transform.scale(
+            scale: fgScale,
+            child: Image.file(fFgm),
+          ),
+        );
       }
     }
     if (showSafeZone) {
@@ -195,18 +215,18 @@ class IconPreview extends StatelessWidget {
       );
     }
 
-    final scale =
+    final scaleFixer =
         [
           IconType.circle,
           IconType.squircle,
           IconType.roundedSquare,
           IconType.square,
         ].contains(_type)
-        ? reservedSpace / maskLimit
+        ? (reservedSpace + iconSafeZone) / reservedSpace
         : 1.0;
 
     Widget icon = Transform.scale(
-      scale: scale,
+      scale: scaleFixer,
       child: Stack(children: children),
     );
 

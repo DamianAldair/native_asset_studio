@@ -11,10 +11,16 @@ const String androidLocalPropertiesFile = 'android/local.properties';
 // const int androidDefaultAndroidMinSDK = 21;
 const String androidDefaultIconName = 'ic_launcher';
 const String androidFileName = 'ic_launcher.png';
-const int adaptiveIconForegroundInset = 16;
-const String androidAdaptiveForegroundFileName = 'ic_launcher_foreground.png';
-const String androidAdaptiveBackgroundFileName = 'ic_launcher_background.png';
-const String androidAdaptiveMonochromeFileName = 'ic_launcher_monochrome.png';
+const int defaultAdaptiveIconForegroundInset = 16;
+const String androidAdaptiveForegroundName = 'ic_launcher_foreground';
+const String androidAdaptiveForegroundFileName =
+    '$androidAdaptiveForegroundName.png';
+const String androidAdaptiveBackgroundName = 'ic_launcher_background';
+const String androidAdaptiveBackgroundFileName =
+    '$androidAdaptiveBackgroundName.png';
+const String androidAdaptiveMonochromeName = 'ic_launcher_monochrome';
+const String androidAdaptiveMonochromeFileName =
+    '$androidAdaptiveMonochromeName.png';
 const String androidAdaptiveXmlFolder = '${androidResFolder}mipmap-anydpi-v26/';
 
 const int imageWithoutBgSize = 288;

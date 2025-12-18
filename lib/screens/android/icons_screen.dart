@@ -12,6 +12,7 @@ class IconsScreen extends StatefulWidget {
   final TextEditingController aIconBg;
   final TextEditingController aIconFg;
   final TextEditingController aIconFgMono;
+  final ValueNotifier<int> insetPercentage;
 
   const IconsScreen({
     super.key,
@@ -19,6 +20,7 @@ class IconsScreen extends StatefulWidget {
     required this.aIconBg,
     required this.aIconFg,
     required this.aIconFgMono,
+    required this.insetPercentage,
   });
 
   @override
@@ -60,21 +62,25 @@ class _IconsScreenState extends State<IconsScreen> {
               padding: const .all(AppTheme.defaultSpace),
               child: Column(
                 spacing: AppTheme.defaultSpace,
+                crossAxisAlignment: .stretch,
                 children: [
+                  _title(loc.legacyIcons, padding: .zero),
                   TextFormField(
                     controller: widget.legacyIcon,
                     readOnly: true,
                     decoration: TextFieldUtil.basicInputDecoration(
-                      loc.legacyIcon,
+                      loc.icon,
                       suffixIconBuilder: () => file_chooser.pickerButton(
                         () => file_chooser.selectFile(
                           controller: widget.legacyIcon,
-                          dialogTitle: loc.selectX(loc.legacyIcon),
+                          dialogTitle: loc.selectX(loc.icon),
                         ),
                         () => file_chooser.removePath(widget.legacyIcon),
                       ),
                     ),
                   ),
+
+                  _title(loc.adaptiveIcon),
                   TextFormField(
                     controller: widget.aIconBg,
                     readOnly: true,
@@ -118,6 +124,42 @@ class _IconsScreenState extends State<IconsScreen> {
                         () => file_chooser.removePath(widget.aIconFgMono),
                       ),
                     ),
+                  ),
+                  ValueListenableBuilder(
+                    valueListenable: widget.insetPercentage,
+                    builder: (_, int value, _) {
+                      const min = 0.0;
+                      const max = 50.0;
+                      final currentValue = value.clamp(min, max).toInt();
+                      final textStyle = context.textTheme.bodyLarge;
+                      return Row(
+                        children: [
+                          Text(
+                            '${loc.inset}:',
+                            style: textStyle,
+                          ),
+                          Expanded(
+                            child: Slider(
+                              min: min,
+                              max: max,
+                              divisions: max.toInt(),
+                              value: currentValue.toDouble(),
+                              onChanged: (newValue) =>
+                                  widget.insetPercentage.value = newValue
+                                      .round(),
+                            ),
+                          ),
+                          SizedBox(
+                            width: 50.0,
+                            child: Text(
+                              '$currentValue %',
+                              style: textStyle,
+                              textAlign: .end,
+                            ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                   // ValueListenableBuilder(
                   //   valueListenable: googlePlay,
@@ -204,8 +246,9 @@ class _IconsScreenState extends State<IconsScreen> {
                       widget.aIconBg,
                       widget.aIconFg,
                       widget.aIconFgMono,
-                      googlePlay,
+                      widget.insetPercentage,
                       monochrome,
+                      googlePlay,
                     ],
                     builder: (_, List<dynamic> values, _) {
                       final safeZoneValue = values[0] as bool;
@@ -218,8 +261,9 @@ class _IconsScreenState extends State<IconsScreen> {
                       final aIconFgPath = aIconFgValue.text;
                       final aIconFgMonoValue = values[5] as TextEditingValue;
                       final aIconFgMonoPath = aIconFgMonoValue.text;
-                      // final googlePlayValue = values[6] as bool;
+                      final insetPercentage = values[6] as int;
                       final monochromeValue = values[7] as bool;
+                      // final googlePlayValue = values[8] as bool;
 
                       final showAdaptive =
                           aIconBgPath.trim().isNotEmpty ||
@@ -239,6 +283,7 @@ class _IconsScreenState extends State<IconsScreen> {
                                 showSafeZone: safeZoneValue,
                                 whiteSafeZone: whiteSafeZoneValue,
                                 monochrome: monochromeValue,
+                                inset: insetPercentage.toDouble(),
                                 bg: aIconBgPath,
                                 fg: aIconFgPath,
                                 fgm: aIconFgMonoPath,
@@ -247,6 +292,7 @@ class _IconsScreenState extends State<IconsScreen> {
                                 showSafeZone: safeZoneValue,
                                 whiteSafeZone: whiteSafeZoneValue,
                                 monochrome: monochromeValue,
+                                inset: insetPercentage.toDouble(),
                                 bg: aIconBgPath,
                                 fg: aIconFgPath,
                                 fgm: aIconFgMonoPath,
@@ -255,6 +301,7 @@ class _IconsScreenState extends State<IconsScreen> {
                                 showSafeZone: safeZoneValue,
                                 whiteSafeZone: whiteSafeZoneValue,
                                 monochrome: monochromeValue,
+                                inset: insetPercentage.toDouble(),
                                 bg: aIconBgPath,
                                 fg: aIconFgPath,
                                 fgm: aIconFgMonoPath,
@@ -263,6 +310,7 @@ class _IconsScreenState extends State<IconsScreen> {
                                 showSafeZone: safeZoneValue,
                                 whiteSafeZone: whiteSafeZoneValue,
                                 monochrome: monochromeValue,
+                                inset: insetPercentage.toDouble(),
                                 bg: aIconBgPath,
                                 fg: aIconFgPath,
                                 fgm: aIconFgMonoPath,
@@ -271,6 +319,7 @@ class _IconsScreenState extends State<IconsScreen> {
                                 showSafeZone: safeZoneValue,
                                 whiteSafeZone: whiteSafeZoneValue,
                                 monochrome: monochromeValue,
+                                inset: insetPercentage.toDouble(),
                                 bg: aIconBgPath,
                                 fg: aIconFgPath,
                                 fgm: aIconFgMonoPath,
@@ -291,6 +340,19 @@ class _IconsScreenState extends State<IconsScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _title(
+    String text, {
+    EdgeInsetsGeometry padding = const .only(top: 10.0),
+  }) {
+    return Padding(
+      padding: padding,
+      child: Text(
+        text,
+        style: context.textTheme.titleMedium,
       ),
     );
   }

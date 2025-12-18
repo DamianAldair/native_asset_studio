@@ -9,6 +9,9 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get adaptiveIcon => 'Ícono adaptativo';
+
+  @override
   String get adaptiveIconBackground => 'Fondo de ícono adaptativo';
 
   @override
@@ -58,6 +61,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get googlePlayStoreIcon => 'Ícono de Google Play Store';
 
   @override
+  String get icon => 'Ícono';
+
+  @override
   String get image => 'Imagen';
 
   @override
@@ -67,10 +73,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get info => 'Información';
 
   @override
+  String get inset => 'Borde';
+
+  @override
   String get launcherIcons => 'Íconos';
 
   @override
-  String get legacyIcon => 'Ícono heredado (API <= 25)';
+  String get legacyIcons => 'Íconos heredados (API <= 25)';
 
   @override
   String get monochrome => 'Monocromático';
@@ -85,6 +94,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ok => 'Aceptar';
+
+  @override
+  String get roundIcon => 'Ícono redondeado';
 
   @override
   String selectX(String text) {

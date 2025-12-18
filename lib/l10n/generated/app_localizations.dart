@@ -94,6 +94,12 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('es')];
 
+  /// No description provided for @adaptiveIcon.
+  ///
+  /// In es, this message translates to:
+  /// **'Ícono adaptativo'**
+  String get adaptiveIcon;
+
   /// No description provided for @adaptiveIconBackground.
   ///
   /// In es, this message translates to:
@@ -190,6 +196,12 @@ abstract class AppLocalizations {
   /// **'Ícono de Google Play Store'**
   String get googlePlayStoreIcon;
 
+  /// No description provided for @icon.
+  ///
+  /// In es, this message translates to:
+  /// **'Ícono'**
+  String get icon;
+
   /// No description provided for @image.
   ///
   /// In es, this message translates to:
@@ -208,17 +220,23 @@ abstract class AppLocalizations {
   /// **'Información'**
   String get info;
 
+  /// No description provided for @inset.
+  ///
+  /// In es, this message translates to:
+  /// **'Borde'**
+  String get inset;
+
   /// No description provided for @launcherIcons.
   ///
   /// In es, this message translates to:
   /// **'Íconos'**
   String get launcherIcons;
 
-  /// No description provided for @legacyIcon.
+  /// No description provided for @legacyIcons.
   ///
   /// In es, this message translates to:
-  /// **'Ícono heredado (API <= 25)'**
-  String get legacyIcon;
+  /// **'Íconos heredados (API <= 25)'**
+  String get legacyIcons;
 
   /// No description provided for @monochrome.
   ///
@@ -243,6 +261,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Aceptar'**
   String get ok;
+
+  /// No description provided for @roundIcon.
+  ///
+  /// In es, this message translates to:
+  /// **'Ícono redondeado'**
+  String get roundIcon;
 
   /// No description provided for @selectX.
   ///

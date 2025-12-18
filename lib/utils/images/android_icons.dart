@@ -139,34 +139,49 @@ Future<void> createMipmapXmlFile({
   required bool hasBackgroundFile,
   required bool hasAndroidAdaptive,
   required bool hasAndroidAdaptiveMonochrome,
+  required int insetPercentage,
 }) async {
+  assert(insetPercentage >= 0 && insetPercentage <= 100);
+
   final xmlContent = StringBuffer();
 
   if (hasBackgroundFile) {
     xmlContent.writeln(
-      '  <background android:drawable="@drawable/ic_launcher_background"/>',
+      '  <background android:drawable="@drawable/${constants.androidAdaptiveBackgroundName}"/>',
     );
   } else {
     xmlContent.writeln(
-      '  <background android:drawable="@color/ic_launcher_background"/>',
+      '  <background android:drawable="@color/${constants.androidAdaptiveBackgroundName}"/>',
     );
   }
-  xmlContent.write('''
+  if (insetPercentage == 0) {
+    xmlContent.write('''
+  <foreground android:drawable="@drawable/${constants.androidAdaptiveForegroundName}"/>
+''');
+  } else {
+    xmlContent.write('''
   <foreground>
       <inset
-          android:drawable="@drawable/ic_launcher_foreground"
-          android:inset="${constants.adaptiveIconForegroundInset}%" />
+          android:drawable="@drawable/${constants.androidAdaptiveForegroundName}"
+          android:inset="$insetPercentage%" />
   </foreground>
 ''');
+  }
 
   if (hasAndroidAdaptiveMonochrome) {
-    xmlContent.write('''
+    if (insetPercentage == 0) {
+      xmlContent.write('''
+  <monochrome android:drawable="@drawable/${constants.androidAdaptiveMonochromeName}"/>
+''');
+    } else {
+      xmlContent.write('''
   <monochrome>
       <inset
-          android:drawable="@drawable/ic_launcher_monochrome"
-          android:inset="${constants.adaptiveIconForegroundInset}%" />
+          android:drawable="@drawable/${constants.androidAdaptiveMonochromeName}"
+          android:inset="$insetPercentage%" />
   </monochrome>
 ''');
+    }
   }
 
   final mipmapXmlFile = File(

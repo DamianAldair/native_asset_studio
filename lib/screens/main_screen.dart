@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/general_enums.dart';
 import '../themes.dart';
 import '../utils/extensions/build_context.dart';
+import '../utils/images/android_constants.dart' as constants;
 import '../utils/images/generator.dart' as generator;
 import 'android/android_screen.dart';
 
@@ -21,6 +22,7 @@ class _MainScreenState extends State<MainScreen> {
   late final TextEditingController aIconBg;
   late final TextEditingController aIconFg;
   late final TextEditingController aIconFgMono;
+  late final ValueNotifier<int> insetPercentage;
 
   late final TextEditingController splashImg;
   late final TextEditingController splashImgDark;
@@ -46,6 +48,9 @@ class _MainScreenState extends State<MainScreen> {
     aIconBg = TextEditingController();
     aIconFg = TextEditingController();
     aIconFgMono = TextEditingController();
+    insetPercentage = ValueNotifier<int>(
+      constants.defaultAdaptiveIconForegroundInset,
+    );
 
     splashImg = TextEditingController();
     splashImgDark = TextEditingController();
@@ -67,6 +72,7 @@ class _MainScreenState extends State<MainScreen> {
     aIconBg.dispose();
     aIconFg.dispose();
     aIconFgMono.dispose();
+    insetPercentage.dispose();
 
     splashImg.dispose();
     splashImgDark.dispose();
@@ -99,6 +105,7 @@ class _MainScreenState extends State<MainScreen> {
                 aIconBg: aIconBg,
                 aIconFg: aIconFg,
                 aIconFgMono: aIconFgMono,
+                insetPercentage: insetPercentage,
                 splashImg: splashImg,
                 splashImgDark: splashImgDark,
                 splashBgImg: splashBgImg,
@@ -187,6 +194,7 @@ class _MainScreenState extends State<MainScreen> {
           aIconBgPath: aIconBg.text.trim(),
           aIconFgPath: aIconFg.text.trim(),
           aIconFgmPath: aIconFgMono.text.trim(),
+          aIconInsetPercentage: insetPercentage.value,
         ),
         TargetAssetType.splash => generator.saveAndroidSplash(
           context,

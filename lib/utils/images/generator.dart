@@ -20,6 +20,7 @@ Future<void> saveAndroidIcons(
   required String aIconBgPath,
   required String aIconFgPath,
   required String aIconFgmPath,
+  required int aIconInsetPercentage,
 }) async {
   final canSaveIcons =
       legacyIconPath.trim().isNotEmpty ||
@@ -70,6 +71,7 @@ Future<void> saveAndroidIcons(
       hasBackgroundFile: aIconBgPath.isNotEmpty,
       hasAndroidAdaptive: aIconFgPath.isNotEmpty,
       hasAndroidAdaptiveMonochrome: aIconFgmPath.isNotEmpty,
+      insetPercentage: aIconInsetPercentage,
     ),
   );
 
