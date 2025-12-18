@@ -154,6 +154,12 @@ abstract class AppLocalizations {
   /// **'Cancelar'**
   String get cancel;
 
+  /// No description provided for @circle.
+  ///
+  /// In es, this message translates to:
+  /// **'Círculo'**
+  String get circle;
+
   /// No description provided for @color.
   ///
   /// In es, this message translates to:
@@ -178,6 +184,12 @@ abstract class AppLocalizations {
   /// **'Listo'**
   String get done;
 
+  /// No description provided for @fullImage.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen completa'**
+  String get fullImage;
+
   /// No description provided for @fullScreen.
   ///
   /// In es, this message translates to:
@@ -189,6 +201,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Generar archivos'**
   String get generateFiles;
+
+  /// No description provided for @googlePlayStore.
+  ///
+  /// In es, this message translates to:
+  /// **'Google Play Store'**
+  String get googlePlayStore;
 
   /// No description provided for @googlePlayStoreIcon.
   ///
@@ -232,6 +250,12 @@ abstract class AppLocalizations {
   /// **'Íconos'**
   String get launcherIcons;
 
+  /// No description provided for @legacy.
+  ///
+  /// In es, this message translates to:
+  /// **'Heredado'**
+  String get legacy;
+
   /// No description provided for @legacyIcons.
   ///
   /// In es, this message translates to:
@@ -262,11 +286,23 @@ abstract class AppLocalizations {
   /// **'Aceptar'**
   String get ok;
 
+  /// No description provided for @roundedSquare.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuadrado redondeado'**
+  String get roundedSquare;
+
   /// No description provided for @roundIcon.
   ///
   /// In es, this message translates to:
   /// **'Ícono redondeado'**
   String get roundIcon;
+
+  /// No description provided for @roundLegacy.
+  ///
+  /// In es, this message translates to:
+  /// **'Heredado redondo'**
+  String get roundLegacy;
 
   /// No description provided for @selectX.
   ///
@@ -291,6 +327,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Splash'**
   String get splashScreen;
+
+  /// No description provided for @square.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuadrado'**
+  String get square;
+
+  /// No description provided for @squircle.
+  ///
+  /// In es, this message translates to:
+  /// **'Circulo cuadrado'**
+  String get squircle;
 
   /// No description provided for @successfullyOutputMsg.
   ///

@@ -10,7 +10,9 @@ const String androidLocalPropertiesFile = 'android/local.properties';
 /// https://github.com/flutter/flutter/blob/master/packages/flutter_tools/gradle/flutter.gradle#L35-L37
 // const int androidDefaultAndroidMinSDK = 21;
 const String androidDefaultIconName = 'ic_launcher';
-const String androidFileName = 'ic_launcher.png';
+const String androidDefaultFileName = '$androidDefaultIconName.png';
+const String androidRoundIconName = 'ic_launcher_round';
+const String androidRoundFileName = '$androidRoundIconName.png';
 const int defaultAdaptiveIconForegroundInset = 16;
 const String androidAdaptiveForegroundName = 'ic_launcher_foreground';
 const String androidAdaptiveForegroundFileName =

@@ -40,6 +40,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cancel => 'Cancelar';
 
   @override
+  String get circle => 'Círculo';
+
+  @override
   String get color => 'Color';
 
   @override
@@ -52,10 +55,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get done => 'Listo';
 
   @override
+  String get fullImage => 'Imagen completa';
+
+  @override
   String get fullScreen => 'Pantalla completa';
 
   @override
   String get generateFiles => 'Generar archivos';
+
+  @override
+  String get googlePlayStore => 'Google Play Store';
 
   @override
   String get googlePlayStoreIcon => 'Ícono de Google Play Store';
@@ -79,6 +88,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get launcherIcons => 'Íconos';
 
   @override
+  String get legacy => 'Heredado';
+
+  @override
   String get legacyIcons => 'Íconos heredados (API <= 25)';
 
   @override
@@ -96,7 +108,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ok => 'Aceptar';
 
   @override
+  String get roundedSquare => 'Cuadrado redondeado';
+
+  @override
   String get roundIcon => 'Ícono redondeado';
+
+  @override
+  String get roundLegacy => 'Heredado redondo';
 
   @override
   String selectX(String text) {
@@ -111,6 +129,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get splashScreen => 'Splash';
+
+  @override
+  String get square => 'Cuadrado';
+
+  @override
+  String get squircle => 'Circulo cuadrado';
 
   @override
   String get successfullyOutputMsg => 'Se han generados los archivos.';

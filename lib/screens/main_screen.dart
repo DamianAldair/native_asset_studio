@@ -19,6 +19,7 @@ class _MainScreenState extends State<MainScreen> {
   late final ValueNotifier<TargetAssetType> assetTypeNotifier;
 
   late final TextEditingController legacyIcon;
+  late final TextEditingController legacyRoundIcon;
   late final TextEditingController aIconBg;
   late final TextEditingController aIconFg;
   late final TextEditingController aIconFgMono;
@@ -45,6 +46,7 @@ class _MainScreenState extends State<MainScreen> {
     );
 
     legacyIcon = TextEditingController();
+    legacyRoundIcon = TextEditingController();
     aIconBg = TextEditingController();
     aIconFg = TextEditingController();
     aIconFgMono = TextEditingController();
@@ -69,6 +71,7 @@ class _MainScreenState extends State<MainScreen> {
     assetTypeNotifier.dispose();
 
     legacyIcon.dispose();
+    legacyRoundIcon.dispose();
     aIconBg.dispose();
     aIconFg.dispose();
     aIconFgMono.dispose();
@@ -102,6 +105,7 @@ class _MainScreenState extends State<MainScreen> {
               AndroidScreen(
                 assetTypeNotifier,
                 legacyIcon: legacyIcon,
+                legacyRoundIcon: legacyRoundIcon,
                 aIconBg: aIconBg,
                 aIconFg: aIconFg,
                 aIconFgMono: aIconFgMono,
@@ -191,6 +195,7 @@ class _MainScreenState extends State<MainScreen> {
         TargetAssetType.icons => generator.saveAndroidIcons(
           context,
           legacyIconPath: legacyIcon.text.trim(),
+          legacyRoundIconPath: legacyRoundIcon.text.trim(),
           aIconBgPath: aIconBg.text.trim(),
           aIconFgPath: aIconFg.text.trim(),
           aIconFgmPath: aIconFgMono.text.trim(),

@@ -17,6 +17,7 @@ Future<void> _showSuccessDialog(BuildContext context) => showDialog(
 Future<void> saveAndroidIcons(
   BuildContext context, {
   required String legacyIconPath,
+  required String legacyRoundIconPath,
   required String aIconBgPath,
   required String aIconFgPath,
   required String aIconFgmPath,
@@ -40,8 +41,15 @@ Future<void> saveAndroidIcons(
   final futures = <Future>[];
 
   if (legacyIconPath.isNotEmpty) {
+    final roundPath = legacyRoundIconPath.isNotEmpty
+        ? legacyRoundIconPath
+        : null;
     futures.add(
-      android_icons.createDefaultIcons(selectedDirectory, legacyIconPath),
+      android_icons.createDefaultIcons(
+        selectedDirectory,
+        legacyIconPath,
+        roundPath,
+      ),
     );
   }
   if (aIconBgPath.isNotEmpty) {

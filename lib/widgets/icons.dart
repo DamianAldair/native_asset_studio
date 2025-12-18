@@ -2,16 +2,33 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import '../l10n/generated/app_localizations.dart';
 import '../themes.dart';
 
 enum IconType {
   googlePlayStore,
   legacy,
+  roundLegacy,
   circle,
   squircle,
   roundedSquare,
   square,
-  full,
+  full
+  ;
+
+  String localizedName(BuildContext context) {
+    final loc = AppLocalizations.of(context);
+    return switch (this) {
+      .googlePlayStore => loc.googlePlayStore,
+      .legacy => loc.legacy,
+      .roundLegacy => loc.roundLegacy,
+      .circle => loc.circle,
+      .squircle => loc.squircle,
+      .roundedSquare => loc.roundedSquare,
+      .square => loc.square,
+      .full => loc.fullImage,
+    };
+  }
 }
 
 const reservedSpace = 108;
@@ -45,6 +62,17 @@ class IconPreview extends StatelessWidget {
     super.key,
     required this.fg,
   }) : _type = IconType.legacy,
+       showSafeZone = false,
+       whiteSafeZone = false,
+       monochrome = false,
+       inset = 0.0,
+       bg = '',
+       fgm = '';
+
+  const IconPreview.roundLegacy({
+    super.key,
+    required this.fg,
+  }) : _type = IconType.roundLegacy,
        showSafeZone = false,
        whiteSafeZone = false,
        monochrome = false,
@@ -253,12 +281,13 @@ class IconPreview extends StatelessWidget {
     return Padding(
       padding: const .all(AppTheme.defaultSpace),
       child: Column(
+        spacing: 5,
         children: [
           SizedBox.square(
             dimension: size,
             child: icon,
           ),
-          Text(_type.name),
+          Text(_type.localizedName(context)),
         ],
       ),
     );

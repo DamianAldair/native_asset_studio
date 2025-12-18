@@ -37,9 +37,13 @@ Future<void> _saveNewImage(
 Future<Image?> _decodeImageFile(String filePath) async =>
     decodeImage(await File(filePath).readAsBytes());
 
-Future<void> createDefaultIcons(String initialPath, String filePath) async {
-  final image = await _decodeImageFile(filePath);
-  if (image == null) return;
+Future<void> createDefaultIcons(
+  String initialPath,
+  String defaultFilePath, [
+  String? roundFilePath,
+]) async {
+  final defaultImage = await _decodeImageFile(defaultFilePath);
+  if (defaultImage == null) return;
 
   final concurrentIconUpdates = <Future<void>>[];
 
@@ -47,14 +51,29 @@ Future<void> createDefaultIcons(String initialPath, String filePath) async {
     concurrentIconUpdates.add(
       _saveNewImage(
         template,
-        image,
+        defaultImage,
         initialPath,
-        constants.androidFileName,
+        constants.androidDefaultFileName,
       ),
     );
   }
 
   await Future.wait(concurrentIconUpdates);
+
+  if (roundFilePath == null) return;
+  final roundImage = await _decodeImageFile(roundFilePath);
+  if (roundImage == null) return;
+
+  for (final template in constants.androidIcons) {
+    concurrentIconUpdates.add(
+      _saveNewImage(
+        template,
+        roundImage,
+        initialPath,
+        constants.androidRoundFileName,
+      ),
+    );
+  }
 }
 
 Future<void> createAdaptiveBackgrounds(

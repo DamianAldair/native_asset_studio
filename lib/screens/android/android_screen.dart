@@ -8,6 +8,7 @@ class AndroidScreen extends StatelessWidget {
   final ValueNotifier<TargetAssetType> assetTypeNotifier;
 
   final TextEditingController legacyIcon;
+  final TextEditingController legacyRoundIcon;
   final TextEditingController aIconBg;
   final TextEditingController aIconFg;
   final TextEditingController aIconFgMono;
@@ -27,6 +28,7 @@ class AndroidScreen extends StatelessWidget {
     this.assetTypeNotifier, {
     super.key,
     required this.legacyIcon,
+    required this.legacyRoundIcon,
     required this.aIconBg,
     required this.aIconFg,
     required this.aIconFgMono,
@@ -53,6 +55,7 @@ class AndroidScreen extends StatelessWidget {
             children: [
               IconsScreen(
                 legacyIcon: legacyIcon,
+                legacyRoundIcon: legacyRoundIcon,
                 aIconBg: aIconBg,
                 aIconFg: aIconFg,
                 aIconFgMono: aIconFgMono,
