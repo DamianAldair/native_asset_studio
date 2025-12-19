@@ -32,6 +32,8 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+**/generated/
+**/untranslated.json
 
 # Symbolication related
 app.*.symbols
